@@ -45,7 +45,7 @@ function photoPicker(prefix, maxSide) {
   drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); take(e.dataTransfer.files[0]); };
   return { set(src) { value = undefined; paint(src); }, get: () => value };
 }
-const prodPhoto = photoPicker('p', 1400), heroPhoto = photoPicker('s', 2200);
+const prodPhoto = photoPicker('p', 1400), heroPhoto = photoPicker('s', 1920);
 
 /* ---------- tabs ---------- */
 const TABS = ['products', 'edit', 'site', 'account'];

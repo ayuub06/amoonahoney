@@ -1,9 +1,8 @@
 'use strict';
-/* Builds the Express app: security, API routes, then the shop and admin pages. */
-const path = require('path');
+/* Builds the Express app: security, API routes, then the shop and admin pages.
+   Vercel loads this file directly (it exports the app). On your computer, start.js runs it. */
 const express = require('express');
 const config = require('./config');
-require('./db');                                   // opens the database and prepares it on first start
 const { securityHeaders, sameOriginJson, noStore } = require('./middleware/security');
 const { HttpError, errorHandler } = require('./middleware/errors');
 
@@ -18,8 +17,8 @@ app.use('/api/admin', require('./routes/admin'));
 app.use('/api', require('./routes/public'));
 app.use('/api', (req, res, next) => next(new HttpError(404, 'Not found')));
 
-// Pages and files
-app.get('/admin', (req, res) => res.sendFile(path.join(config.PUBLIC_DIR, 'admin.html')));
+// Pages and files. On Vercel the public folder is served by its CDN, so these two lines only matter locally.
+app.get('/admin', (req, res) => res.redirect('/admin.html'));
 app.use('/uploads', express.static(config.UPLOADS_DIR, { index: false, maxAge: '7d' }));
 app.use(express.static(config.PUBLIC_DIR));
 app.use((req, res) => res.status(404).type('text').send('Page not found'));

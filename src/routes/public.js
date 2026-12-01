@@ -6,7 +6,7 @@ const settings = require('../repositories/settings');
 
 const router = express.Router();
 
-router.get('/products', (req, res) => res.json(products.listForShop()));
-router.get('/settings', (req, res) => res.json(settings.all()));
+router.get('/products', async (req, res) => res.json(await products.listForShop()));
+router.get('/settings', async (req, res) => res.json(await settings.all()));
 
 module.exports = router;

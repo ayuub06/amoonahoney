@@ -9,7 +9,7 @@ function securityHeaders(req, res, next) {
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Content-Security-Policy',
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-    "font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+    "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.public.blob.vercel-storage.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
   next();
 }
 
@@ -29,9 +29,9 @@ function sameOriginJson(req, res, next) {
 function noStore(req, res, next) { res.setHeader('Cache-Control', 'no-store'); next(); }
 
 /* Lets the request through only when a valid admin session cookie is present. */
-function requireAdmin(req, res, next) {
-  const admin = auth.currentAdmin(req);
-  if (!admin) return next(new HttpError(401, 'Please log in.'));
+async function requireAdmin(req, res, next) {
+  const admin = await auth.currentAdmin(req);
+  if (!admin) throw new HttpError(401, 'Please log in.');
   req.admin = admin;
   next();
 }

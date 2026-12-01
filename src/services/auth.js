@@ -20,31 +20,32 @@ function passwordMatches(admin, password) {
 
 /* Sessions live in the database, so a restart does not log the admin out.
    Only a hash of the token is stored: a copy of the database cannot be used to log in. */
-function startSession(req, res, adminId) {
+async function startSession(req, res, adminId) {
   const token = crypto.randomBytes(32).toString('hex');
-  admins.deleteExpiredSessions(Date.now());
-  admins.addSession(sha256(token), adminId, Date.now() + config.SESSION_HOURS * 3600e3);
+  await admins.deleteExpiredSessions(Date.now());
+  await admins.addSession(sha256(token), adminId, Date.now() + config.SESSION_HOURS * 3600e3);
   res.setHeader('Set-Cookie', `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${config.SESSION_HOURS * 3600}${req.secure ? '; Secure' : ''}`);
 }
 function tokenFrom(req) {
   const m = new RegExp('(?:^|;\\s*)' + COOKIE + '=([a-f0-9]{64})').exec(req.headers.cookie || '');
   return m ? m[1] : null;
 }
-function currentAdmin(req) {
+async function currentAdmin(req) {
   const token = tokenFrom(req);
   if (!token) return null;
-  const session = admins.findSession(sha256(token));
+  const session = await admins.findSession(sha256(token));
   if (!session) return null;
-  if (session.expires_at < Date.now()) { admins.deleteSession(session.token_hash); return null; }
+  if (Number(session.expires_at) < Date.now()) { await admins.deleteSession(session.token_hash); return null; }
   return admins.findById(session.admin_id);
 }
-function endSession(req, res) {
+async function endSession(req, res) {
   const token = tokenFrom(req);
-  if (token) admins.deleteSession(sha256(token));
+  if (token) await admins.deleteSession(sha256(token));
   res.setHeader('Set-Cookie', `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`);
 }
 
-/* After several wrong passwords from one address, refuse logins from it for a while. */
+/* After several wrong passwords from one address, refuse logins from it for a while.
+   Kept in memory: on Vercel each running copy of the app counts separately, so this slows guessing but is not exact. */
 const fails = new Map();
 function isBlocked(ip) { const f = fails.get(ip); return !!f && f.count >= config.LOGIN_MAX_FAILS && f.until > Date.now(); }
 function recordFail(ip) {
