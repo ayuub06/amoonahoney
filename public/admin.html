@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AmoonaHoney Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- first visit: create the admin account -->
+<section class="gate" id="view-setup" hidden>
+  <form class="panel" id="setupForm">
+    <div class="brand"><span class="hex"></span><span>Amoona<b>Honey</b></span></div>
+    <h1>Create your admin account</h1>
+    <p class="muted">This is done once. Choose a username and password that only you know.</p>
+    <label for="su-user">Username</label><input id="su-user" autocomplete="username" required minlength="3" maxlength="40">
+    <label for="su-pass">Password (8 characters or more)</label><input id="su-pass" type="password" autocomplete="new-password" required minlength="8">
+    <label for="su-pass2">Repeat the password</label><input id="su-pass2" type="password" autocomplete="new-password" required minlength="8">
+    <p class="err" id="setupErr" role="alert"></p>
+    <button class="btn pri" type="submit">Create account</button>
+  </form>
+</section>
+
+<!-- log in -->
+<section class="gate" id="view-login" hidden>
+  <form class="panel" id="loginForm">
+    <div class="brand"><span class="hex"></span><span>Amoona<b>Honey</b></span></div>
+    <h1>Admin login</h1>
+    <label for="li-user">Username</label><input id="li-user" autocomplete="username" required>
+    <label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn pri" type="submit">Log in</button>
+    <a class="back" href="/">Back to the shop</a>
+  </form>
+</section>
+
+<!-- the admin itself -->
+<div id="view-app" hidden>
+  <header class="top">
+    <div class="brand"><span class="hex"></span><span>Amoona<b>Honey</b></span> <small>Admin</small></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="products" aria-selected="true">Products</button>
+      <button role="tab" data-tab="site" aria-selected="false">Shop settings</button>
+      <button role="tab" data-tab="account" aria-selected="false">Account</button>
+    </nav>
+    <div class="right">
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">View shop</a>
+      <button class="btn ghost" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- products -->
+    <section id="tab-products">
+      <div class="bar">
+        <div><h1>Products</h1><p class="muted" id="prodCount"></p></div>
+        <button class="btn pri" id="addBtn">+ Add product</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <!-- add / edit a product -->
+    <section id="tab-edit" hidden>
+      <div class="bar"><h1 id="editTitle">Add product</h1><button class="btn ghost" id="cancelEdit">Back to products</button></div>
+      <form class="form" id="prodForm">
+        <div class="cols">
+          <div>
+            <label for="p-name">Product name</label>
+            <input id="p-name" required maxlength="80" placeholder="Thyme honey">
+            <label for="p-local">Local name or short tag <span class="muted">(optional)</span></label>
+            <input id="p-local" maxlength="80" placeholder="Zaatar · Azoukenni">
+            <label for="p-cat">Category</label>
+            <select id="p-cat"><option value="honey">Honey</option><option value="amlou">Amlou</option><option value="other">Other product</option></select>
+            <label for="p-desc">Description</label>
+            <textarea id="p-desc" rows="4" maxlength="600" placeholder="Taste, colour, where it comes from…"></textarea>
+            <label for="p-int">Strength of taste: <b id="p-intv">3</b> of 5</label>
+            <input id="p-int" type="range" min="1" max="5" value="3">
+          </div>
+          <div>
+            <span class="lab">Photo</span>
+            <div class="drop" id="p-drop">
+              <img id="p-prev" alt="" hidden>
+              <p id="p-hint">No photo yet. The shop shows a drawn jar until you add one.</p>
+            </div>
+            <div class="row">
+              <label class="btn ghost file">Choose photo<input id="p-file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
+              <button class="btn ghost" type="button" id="p-rm" hidden>Remove photo</button>
+            </div>
+            <span class="lab">Sizes and prices (MAD)</span>
+            <div id="p-sizes"></div>
+            <button class="btn ghost" type="button" id="p-addsize">+ Add a size</button>
+            <label class="check"><input id="p-vis" type="checkbox" checked> Show this product in the shop</label>
+          </div>
+        </div>
+        <p class="err" id="prodErr" role="alert"></p>
+        <div class="row end"><button class="btn pri" type="submit" id="p-save">Save product</button></div>
+      </form>
+    </section>
+
+    <!-- shop settings -->
+    <section id="tab-site" hidden>
+      <div class="bar"><h1>Shop settings</h1></div>
+      <form class="form" id="siteForm">
+        <div class="cols">
+          <div>
+            <label for="s-wa">WhatsApp number for orders</label>
+            <input id="s-wa" inputmode="numeric" maxlength="20" placeholder="2126XXXXXXXX">
+            <p class="muted small">Country code first, digits only. Orders from the basket open a chat with this number.</p>
+            <label for="s-note">Small note shown above the products <span class="muted">(optional)</span></label>
+            <input id="s-note" maxlength="140" placeholder="Free delivery from 500 MAD">
+          </div>
+          <div>
+            <span class="lab">Background photo of the home page</span>
+            <div class="drop wide" id="s-drop">
+              <img id="s-prev" alt="" hidden>
+              <p id="s-hint">No photo yet. The shop shows a drawn mountain landscape. A wide photo of your hills or hives works best.</p>
+            </div>
+            <div class="row">
+              <label class="btn ghost file">Choose photo<input id="s-file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
+              <button class="btn ghost" type="button" id="s-rm" hidden>Remove photo</button>
+            </div>
+          </div>
+        </div>
+        <p class="err" id="siteErr" role="alert"></p>
+        <div class="row end"><button class="btn pri" type="submit">Save settings</button></div>
+      </form>
+    </section>
+
+    <!-- account -->
+    <section id="tab-account" hidden>
+      <div class="bar"><h1>Account</h1></div>
+      <form class="form narrow" id="passForm">
+        <p class="muted">Logged in as <b id="who"></b>.</p>
+        <label for="a-cur">Current password</label><input id="a-cur" type="password" autocomplete="current-password" required>
+        <label for="a-new">New password (8 characters or more)</label><input id="a-new" type="password" autocomplete="new-password" required minlength="8">
+        <p class="err" id="passErr" role="alert"></p>
+        <div class="row end"><button class="btn pri" type="submit">Change password</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/admin.js"></script>
+</body>
+</html>

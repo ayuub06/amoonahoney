@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmoonaHoney</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AmoonaHoney home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="#f6a800"/><text x="20" y="27" text-anchor="middle" font-size="19" font-family="Noto Sans Tifinagh,sans-serif" fill="#22160d">ⵣ</text></svg>
+      <span>Amoona<b>Honey</b></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#story">Our story</a>
+      <a href="#honey">Honey</a>
+      <a href="#amlou">Amlou</a>
+      <a href="#order">Order</a>
+    </nav>
+    <button class="bagbtn" id="bagbtn" aria-haspopup="dialog">Basket <span id="count">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="sun" id="sun"></div>
+  <svg class="mts" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g id="m1"><path fill="#a9bd9a" d="M0 380 120 300 220 350 340 240 430 310 540 200 640 290 760 180 860 270 980 210 1090 300 1200 230 1320 310 1440 250V600H0z"/>
+      <path fill="#ffffff" opacity=".6" d="M540 200 575 236 548 232 522 250zM760 180 800 222 766 214 738 240zM340 240 366 268 342 262 320 282z"/></g>
+    <g id="m2"><path fill="#6f8f66" d="M0 450 100 400 210 440 330 350 450 430 560 370 690 450 820 340 940 430 1060 380 1180 450 1300 390 1440 440V600H0z"/>
+      <path fill="#6f8f66" d="M300 352h14v-10h8v10h26v-16h10v16h14v40h-72z"/><rect x="318" y="362" width="5" height="8" fill="#ffd15a"/><rect x="346" y="364" width="5" height="8" fill="#ffd15a"/></g>
+    <g id="m3"><path fill="#2f4a33" d="M0 520Q180 450 360 510T720 500T1080 515T1440 490V600H0z"/>
+      <g fill="#2f4a33"><path d="M196 492h8v-34h-8z"/><ellipse cx="200" cy="446" rx="44" ry="20"/><ellipse cx="176" cy="456" rx="24" ry="13"/><ellipse cx="228" cy="455" rx="26" ry="12"/>
+      <path d="M1176 506h8v-38h-8z"/><ellipse cx="1180" cy="456" rx="52" ry="22"/><ellipse cx="1150" cy="468" rx="26" ry="13"/><ellipse cx="1214" cy="466" rx="28" ry="13"/>
+      <rect x="820" y="484" width="26" height="20" rx="2"/><rect x="852" y="486" width="26" height="20" rx="2"/><rect x="884" y="488" width="26" height="20" rx="2"/><rect x="816" y="480" width="34" height="5"/><rect x="848" y="482" width="34" height="5"/><rect x="880" y="484" width="34" height="5"/></g></g>
+  </svg>
+  <div class="veil"></div>
+  <canvas id="air" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <div class="tifi" id="tifi" aria-label="Imi n Tanout in Tifinagh">ⵉⵎⵉ ⵏ ⵜⴰⵏⵓⵜ</div>
+    <h1>
+      <span class="ln"><span style="--i:0">Honey from</span></span>
+      <span class="ln"><span style="--i:1">the gate of</span></span>
+      <span class="ln"><span style="--i:2">the <em>Souss.</em></span></span>
+    </h1>
+    <p class="lede">Mountain honey and stone-ground amlou from Imintanout, where the High Atlas opens onto the Souss and Amazigh families have kept bees for generations.</p>
+    <div class="cta">
+      <a class="btn pri" href="#honey">See our honey <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="btn sec" href="#story">Read the story</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b data-to="900">900</b> m, the pass at Imintanout</div>
+      <div class="stat"><b data-to="8">8</b> centuries of Seksawa history next door</div>
+      <div class="stat"><b id="statN">6</b> products from our hives</div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section class="trust" aria-label="Why buy from us">
+  <div class="wrap">
+    <div class="rv"><svg viewBox="0 0 24 24"><path d="M12 2 20 6.5v9L12 20l-8-4.5v-9z"/><path d="M12 8v6M9 11h6"/></svg><b>From our own hives</b><span>Harvested and jarred by our family in Imintanout.</span></div>
+    <div class="rv" style="--d:.08s"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><b>Pay on delivery</b><span>You pay in cash when the jars reach you.</span></div>
+    <div class="rv" style="--d:.16s"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.5z"/></svg><b>Order by WhatsApp</b><span>Talk to us directly before you buy.</span></div>
+    <div class="rv" style="--d:.24s"><svg viewBox="0 0 24 24"><path d="M3 18 9 8l4 6 3-4 5 8z"/></svg><b>High Atlas origin</b><span>Thyme, euphorbia and wild herbs of the mountain.</span></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="drips" id="drips1" style="top:0"></div>
+  <div class="wrap grid">
+    <div class="intro">
+      <div class="eyebrow rv">Our story</div>
+      <h2 class="rv">A town named for a <em>mouth</em> in the mountain.</h2>
+      <p class="rv" style="--d:.1s">Imi n Tanout is Tachelhit. <i>Imi</i> means mouth, and the name is usually read as "mouth of the little well". The town sits where the western High Atlas opens, on the old road between Marrakech and the Souss. Bees, thyme and argan have shaped life on both sides of that pass.</p>
+      <div class="yaz" aria-hidden="true">ⵣ</div>
+    </div>
+    <div class="tl" id="tl">
+      <div class="fill"></div>
+      <article class="ev rv">
+        <div class="when">Since at least the 1100s</div>
+        <h3>The Seksawa valley</h3>
+        <p>The Seksawa, or Iseksawan, are recorded in the same High Atlas valley beside Imintanout for at least eight centuries. Their terraces, shared water channels and village councils are among the best studied in Amazigh Morocco.</p>
+      </article>
+      <article class="ev rv">
+        <div class="when">The sultans' road</div>
+        <h3>Gate to the Souss</h3>
+        <p>At about 900 m, the threshold of Imi n Tanout commands the way down to the Souss over the Tizi Maachou pass. Caravans, traders and the sultan's road all came through this "mouth", and a mellah grew up in the town.</p>
+      </article>
+      <article class="ev rv">
+        <div class="when">Every summer</div>
+        <h3>Hives that follow the flowers</h3>
+        <p>Amazigh beekeepers of the Souss and the Atlas moved their hives with the bloom, the rain and the altitude, often on donkeys. Thyme honey from the western High Atlas heights is traditionally taken in August.</p>
+      </article>
+      <article class="ev rv">
+        <div class="when">1850, and older by tradition</div>
+        <h3>Taddart Inzerki</h3>
+        <p>Further along the same road, at Argana, families built Inzerki, the largest traditional collective apiary in the world: thousands of hives in earth, wood and reed, shared like a collective granary.</p>
+      </article>
+      <article class="ev rv">
+        <div class="when">In every Soussi home</div>
+        <h3>Amlou on the breakfast table</h3>
+        <p>Amlou comes from the Chleuh people of the Souss: toasted almonds ground on a stone mill, then kneaded with argan oil and honey. It is served with bread and baghrir at breakfast and at tea.</p>
+      </article>
+      <article class="ev rv">
+        <div class="when">Today</div>
+        <h3>AmoonaHoney</h3>
+        <p>Imintanout is now a town of about 25,000 in Chichaoua province. We keep our hives in its hills and jar what the mountain gives each season.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="shop honey" id="honey">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow rv">Tamment · Honey</div><h2 class="rv">Honey from<br>one mountain.</h2></div>
+      <div class="rv" style="--d:.1s"><p>Each jar follows one flowering. Pick a size and add it to your basket.</p><p class="note" data-note></p></div>
+    </div>
+    <div class="cards" id="honeyCards"></div>
+  </div>
+</section>
+
+<section class="shop amlou" id="amlou">
+  <svg class="tree" viewBox="0 0 600 520" aria-hidden="true">
+    <g fill="#f6a800"><path d="M285 520c6-70-4-130-30-190l22-8c14 40 22 60 30 60 6-30 18-70 44-110l20 12c-30 50-44 110-40 236z"/>
+    <g class="crown"><ellipse cx="300" cy="170" rx="230" ry="92"/><ellipse cx="170" cy="230" rx="130" ry="56"/><ellipse cx="440" cy="232" rx="140" ry="58"/><ellipse cx="300" cy="110" rx="140" ry="60"/></g></g>
+  </svg>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow rv">ⴰⵎⵍⵓ · Amlou</div><h2 class="rv">Almonds, argan,<br>our own honey.</h2></div>
+      <div class="rv" style="--d:.1s"><p>The spread of the Souss, made with honey from our hives.</p><p class="note" data-note></p></div>
+    </div>
+    <div class="cards" id="amlouCards"></div>
+
+    <div class="make rv">
+      <svg class="mill" viewBox="0 0 200 200" aria-hidden="true">
+        <ellipse cx="100" cy="150" rx="88" ry="26" fill="#0d2114"/>
+        <path d="M22 124v20c0 14 35 26 78 26s78-12 78-26v-20z" fill="#b9a88a"/>
+        <ellipse cx="100" cy="124" rx="78" ry="24" fill="#d9c9a8"/>
+        <path class="drop" d="M176 132c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="#f6a800"/>
+        <g class="top">
+          <path d="M40 82v14c0 12 27 20 60 20s60-8 60-20V82z" fill="#a8977a"/>
+          <ellipse cx="100" cy="82" rx="60" ry="18" fill="#efe1c2"/>
+          <ellipse cx="100" cy="82" rx="12" ry="4" fill="#22160d"/>
+          <rect x="140" y="52" width="8" height="30" rx="4" fill="#6b3f1a"/>
+        </g>
+      </svg>
+      <div>
+        <h3>How amlou is made</h3>
+        <div class="steps">
+          <div><b>1. Toast</b>Almonds are roasted slowly until they smell of the hearth.</div>
+          <div><b>2. Grind</b>A stone hand mill turns them into a warm, flowing paste.</div>
+          <div><b>3. Knead</b>Culinary argan oil and honey are worked in by hand.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="drips" id="drips2" style="--c:var(--argan)"></div>
+</section>
+
+<section class="shop honey" id="more" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow rv">More from the hive</div><h2 class="rv">Other products.</h2></div>
+      <div class="rv"><p class="note" data-note></p></div>
+    </div>
+    <div class="cards" id="otherCards"></div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">From our hives to your table.</h2>
+      <a class="btn dark rv" href="#honey" style="--d:.1s">Start your basket <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+    <ol class="rv" style="--d:.15s">
+      <li>Add the jars you want to your basket.</li>
+      <li>Send us the order on WhatsApp, or copy it and send it any way you like.</li>
+      <li>We confirm the price and delivery with you, and you pay when it arrives.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>AmoonaHoney · Imintanout, Chichaoua province, Morocco</span><a href="/admin">Admin</a><span style="font-family:var(--tifi)">ⵉⵎⵉ ⵏ ⵜⴰⵏⵓⵜ ⵣ</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+  <header><h3 id="bagTitle">Your basket</h3><button class="x" id="bagClose" aria-label="Close basket">×</button></header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="total"><span>Total</span><span id="total">0 MAD</span></div>
+    <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Send order on WhatsApp</a>
+    <button class="btn line" id="copy">Copy order text</button>
+    <textarea id="orderText" readonly hidden aria-label="Order text"></textarea>
+    <p>Nothing is charged here: your order is a message to us.</p>
+  </footer>
+</aside>
+
+<script src="js/app.js"></script>
+</body>
+</html>
